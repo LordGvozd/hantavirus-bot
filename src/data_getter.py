@@ -1,4 +1,3 @@
-
 import asyncio
 import aiohttp
 from aiohttp_socks import ProxyConnector
@@ -26,11 +25,11 @@ async def fetch_hantascan() -> dict[str, int]:
 
     stats: dict[str, int] = {}
 
-    for card in cards: 
+    for card in cards:
         label = card.find("p", class_="text-[10px]")
-        
+
         value = card.find("p", class_="text-2xl")
-        
+
         if label and value:
             stats[label.text.strip().lower()] = int(value.text.strip())
 
@@ -39,8 +38,9 @@ async def fetch_hantascan() -> dict[str, int]:
 
 async def get_virus_data() -> VirusDataStruct:
     hantascan_data = await fetch_hantascan()
-    
+
     return VirusDataStruct(**hantascan_data)
+
 
 if __name__ == "__main__":
     asyncio.run(get_virus_data())
