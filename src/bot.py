@@ -1,7 +1,7 @@
 import asyncio
 from typing import Awaitable
 from aiogram import Dispatcher, Bot
-from aiogram.filters.command import Command, CommandStart
+from aiogram.filters.command import Command
 from aiogram.types import Message
 from aiogram.client.session.aiohttp import AiohttpSession
 
@@ -11,7 +11,7 @@ from data_getter import get_virus_data
 from storage import UserStorage, UserStruct, VirusDataStorage
 
 
-bot = Bot(BOT_TOKEN, session=AiohttpSession(proxy="socks5://127.0.0.1:2080"))
+bot = Bot(BOT_TOKEN, session=AiohttpSession(proxy=config.PROXY))
 dp = Dispatcher()
 
 user_storage = UserStorage(file_path=config.USERS_FILE)

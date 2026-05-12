@@ -5,13 +5,19 @@ from aiohttp_socks import ProxyConnector
 
 from bs4 import BeautifulSoup
 
+import config
 from storage import VirusDataStruct
 
 
 async def fetch_hantascan() -> dict[str, int]:
-    connector = ProxyConnector.from_url("socks5://127.0.0.1:2080")
 
-    async with aiohttp.ClientSession(connector=connector) as session:
+    if config.PROXY:
+        connector = ProxyConnector.from_url(config.PROXY)
+        http_session = aiohttp.ClientSession(connector=connector)
+    else:
+        http_session = aiohttp.ClientSession()
+
+    async with http_session as session:
         async with session.get("https://hantascan.com") as response:
             html = await response.text()
 
